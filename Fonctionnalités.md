@@ -1,64 +1,92 @@
 # Fonctionnalités
 
-Tour d'horizon de l'interface. Les pages applicatives sont protégées (connexion requise) ; le **catalogue** et les pages marketing sont publics.
+Tour d’horizon de l’interface. L’espace applicatif demande une connexion ; les **fichiers partagés**, le **catalogue public** et les pages vitrines restent accessibles à tous.
 
-## Galerie d'images
+## Galerie
 
-La page principale (**Galerie**) liste tous vos fichiers avec miniatures, recherche, tri, et actions par fichier (favori ⭐, sécurisé 🔒, suppression, métadonnées, ajout à un album).
+La **Galerie** (`/gallery`) affiche vos fichiers en mosaïque ou en liste, regroupés par mois, avec recherche, filtres et tri. Chaque fichier propose ses actions : favori, privé, suppression, métadonnées, ajout à un album, et les actions des modules activés (menu contextuel). Un envoi par glisser-déposer depuis le navigateur est possible, et les nouveaux fichiers apparaissent en temps réel.
 
-![Galerie d'images](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/website/img/app-gallery.jpg)
+![Galerie](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/galerie.webp)
 
-Vues dédiées :
-- **Galerie → Récents** : derniers uploads
-- **Galerie → Favoris** (`/gallery/starred`) : fichiers marqués ⭐
-- **Images sécurisées** (`/gallery/secure`) : fichiers déplacés dans un espace protégé
+La **visionneuse** plein écran permet de parcourir les fichiers et d’y appliquer les modules.
 
-## Albums & catalogue public
+![Visionneuse](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/visionneuse.webp)
 
-Organisez vos images en **albums** (`/albums`). Un album peut être rendu **public** : il apparaît alors dans le **catalogue** accessible à tous via un `slug`.
+Sous-menus de la galerie :
+
+- **Récents** : derniers envois ;
+- **Favoris** (`/gallery/starred`) : fichiers marqués d’une étoile ;
+- **Sécurisés** (`/gallery/secure`) : fichiers rendus privés.
+
+L’interface existe en thème clair et sombre, et s’adapte au mobile.
+
+| Thème clair | Sur mobile |
+| --- | --- |
+| ![Galerie en thème clair](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/galerie-clair.webp) | ![Galerie sur mobile](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/galerie-mobile.webp) |
+
+## Liens publics et fichiers privés
+
+Le but du produit est de **partager un lien** : un fichier envoyé par ShareX, `fu` ou l’application Android est **public par défaut**, et son URL fonctionne immédiatement pour n’importe qui.
+
+Un fichier ne devient privé que si vous le marquez ainsi dans l’interface. La liste des fichiers privés est conservée dans `data/secure-files.json`. Pour un visiteur non connecté, une image privée est remplacée par une image « accès non autorisé », et sa miniature n’est servie qu’avec une session.
+
+## Albums et catalogue public
+
+Organisez vos images en **albums** (`/albums`). Un album rendu **public** reçoit un identifiant d’URL (`slug`) et apparaît dans le **catalogue** ; seul ce que vous publiez y est visible.
 
 | Page publique | URL |
 | --- | --- |
-| Catalogue d'albums | `/catalog` |
-| Galerie publique | `/catalog/gallery` |
+| Catalogue | `/catalog` |
+| Albums publics | `/catalog/albums` |
 | Album public | `/catalog/albums/<slug>` |
+| Galerie publique (images des albums publics) | `/catalog/gallery` |
 
-![Catalogue public](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/website/img/catalog.png)
+| Albums | Catalogue public |
+| --- | --- |
+| ![Albums](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/albums.webp) | ![Catalogue public](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/catalogue-public.webp) |
 
-![Galerie publique](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/website/img/catalog-gallery.jpg)
+## Uploads : historique, statistiques, configuration
 
-## Uploads, historique & statistiques
+- **Historique** (`/uploads/history`) : tous les envois, filtrables par date, méthode (`api`, `web`, `sharex`), utilisateur et recherche.
+- **Stats** (`/uploads/stats`) : volume total, répartition par extension, distribution des tailles, croissance mensuelle, envois par méthode, et **géolocalisation** des adresses IP sur une carte.
+- **Configuration** (`/uploads/config`) : types autorisés, limites, miniatures, stockage (voir **[Configuration](Configuration)**).
 
-- **Uploads** (`/uploads`) : envoi par glisser-déposer depuis le web
-- **Historique** (`/uploads/history`) : tous les uploads, filtrables par méthode (`api` / `web` / `sharex`), date, utilisateur
-- **Statistiques** (`/uploads/stats`) : volume total, répartition par type, distribution des tailles, croissance mensuelle, et **géolocalisation** des IP (carte)
+| Historique | Statistiques |
+| --- | --- |
+| ![Historique](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/historique.webp) | ![Statistiques](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/statistiques.webp) |
 
-## Clés API & intégrations
+## Clés API et intégrations
 
-**Paramètres → Clés API** (`/settings/api-keys`) : créez des clés avec permissions (images / texte / fichiers), récupérez la **config ShareX `.sxcu`** et un **QR code** pour l'app mobile. Voir **[Clés API](Clés-API)**.
-
-![Gestion des clés API](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/website/img/app-api-keys.png)
+**Paramètres → Clés API** (`/settings/api-keys`) : créez des clés avec permissions par type de fichier, récupérez la **configuration ShareX `.sxcu`** et un **QR code** pour l’application Android. Voir **[Clés API](Clés-API)**.
 
 ## Paramètres
 
-- **Domaines** (`/settings/domains`) : URLs de base des fichiers
 - **Préférences** (`/settings/preferences`)
-- **Thème** (`/settings/theme`) : clair/sombre + personnalisation des couleurs
+- **Éditeur de thème** (`/settings/theme`)
+- **Domaines** (`/settings/domains`) : URL de base des fichiers
+- **Modules** (`/modules`) : liste des modules ; leur gestion est réservée aux administrateurs (voir **[Modules](Modules)**)
+- **Compte** (`/account`)
 
 ## Modules
 
-**Modules** (`/modules`) : activez/désactivez/configurez des plugins de traitement d'image (crop, resize, watermark, génération IA…). Voir **[Modules](Modules)**.
+Les modules activés ajoutent leurs entrées au menu latéral (par exemple **AI Image Gen** et **Clip Studio**) et leurs actions au menu contextuel de la galerie. Voir **[Modules](Modules)**.
+
+## Outils
+
+**Outils** (`/tools`) est une passerelle vers deux services annexes : **Just Tools** (<https://just-tools.ascencia.re>) et **MCInfo** (<https://mcinfo.ascencia.re>).
 
 ## Administration (rôle admin)
 
-- **Utilisateurs** (`/admin/users`) — création/gestion des comptes et rôles
-- **Logs** (`/admin/logs`) — journal d'activité
-- **Sécurité / Système / Thème global** — réglages avancés
+Le menu **Administration** n’apparaît que pour les administrateurs :
 
-## Authentification
+- **Utilisateurs** (`/admin/users`) : comptes et rôles ;
+- **Logs** (`/admin/logs`) : journal d’activité ;
+- **Thème global** (`/admin/theme`), **Configuration système** (`/admin/system`), **Sécurité** (`/admin/security`).
 
-Connexion par identifiant/mot de passe (NextAuth v5, sessions JWT). Deux rôles : **admin** et **user**.
+## Connexion
 
-![Page de connexion](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/website/img/login.png)
+Connexion par identifiant et mot de passe (mode intégré) ou via Ascencia ID, selon la configuration. Deux rôles : **admin** et **user**. Voir **[Configuration](Configuration)**.
 
-➡️ Pour brancher un client d'upload : **[Clés API](Clés-API)** → **[Windows](Configuration-Windows)** / **[Linux](Configuration-Linux)** / **[Mobile](Application-mobile)**.
+![Page de connexion](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/connexion.webp)
+
+➡️ Pour brancher un client d’envoi : **[Clés API](Clés-API)**, puis **[Windows](Configuration-Windows)**, **[Linux](Configuration-Linux)** ou **[Android](Application-mobile)**.

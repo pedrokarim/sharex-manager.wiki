@@ -1,39 +1,39 @@
-# ShareX Manager — Wiki
+# ShareX Manager – Wiki
 
-**ShareX Manager** est une application web auto-hébergée pour gérer vos uploads [ShareX](https://getsharex.com) / [Flameshot](https://flameshot.org) : galerie d'images, statistiques, gestion de fichiers, clés API, albums publics, modules de traitement d'image, et une application mobile compagnon.
+**ShareX Manager** est le point de chute de vos captures d’écran, sur votre propre serveur. [ShareX](https://getsharex.com) (Windows), [Flameshot](https://flameshot.org) avec `fu` (Linux) ou l’application Android envoient ; ShareX Manager range les fichiers, génère les miniatures et renvoie un **lien public prêt à partager**.
 
-> 🔗 **Démo en ligne** : <https://sxm.ascencia.re> · **Site / docs** : <https://pedrokarim.github.io/sharex-manager/> · **Dépôt** : <https://github.com/pedrokarim/sharex-manager>
+> 🔗 **Démo** : <https://sxm.ascencia.re> · **Site** : <https://pedrokarim.github.io/sharex-manager/> · **Dépôt** : <https://github.com/pedrokarim/sharex-manager>
 
-![Accueil ShareX Manager](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/website/img/home.png)
+![Galerie de ShareX Manager](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/galerie.webp)
 
-## Par où commencer ?
+## Par où commencer ?
 
 | Vous voulez… | Page |
 | --- | --- |
 | Installer le serveur | **[Installation](Installation)** |
-| Régler types/limites/domaines/miniatures | **[Configuration](Configuration)** |
-| Découvrir l'interface | **[Fonctionnalités](Fonctionnalités)** |
+| Régler l’authentification, les types, limites et domaines | **[Configuration](Configuration)** |
+| Découvrir l’interface | **[Fonctionnalités](Fonctionnalités)** |
 | Créer une clé et brancher ShareX | **[Clés API](Clés-API)** |
-| Uploader depuis Windows | **[Windows (ShareX)](Configuration-Windows)** |
-| Uploader depuis Linux | **[Linux (Flameshot + fu)](Configuration-Linux)** |
-| Uploader depuis mobile | **[Application mobile](Application-mobile)** |
-| Intégrer l'API | **[Référence API](Référence-API)** |
-| Étendre avec des plugins | **[Modules](Modules)** |
+| Envoyer depuis Windows | **[Windows (ShareX)](Configuration-Windows)** |
+| Envoyer depuis Linux | **[Linux (Flameshot + fu)](Configuration-Linux)** |
+| Envoyer depuis Android | **[Application mobile](Application-mobile)** |
+| Intégrer l’API | **[Référence API](Référence-API)** |
+| Utiliser ou écrire des modules | **[Modules](Modules)** |
 | Mettre en production | **[Déploiement](Déploiement)** |
 | Comprendre le code | **[Architecture](Architecture)** |
 | Résoudre un problème | **[FAQ / Dépannage](FAQ)** |
 
 ## Fonctionnalités clés
 
-- 🖼️ **Galerie d'images** — visualisez et gérez tous vos fichiers, avec miniatures
-- 🗂️ **Albums & catalogue public** — organisez vos images et partagez des albums publics
-- 📊 **Statistiques** — volume, types, géolocalisation, croissance dans le temps
-- 🔑 **Clés API** — permissions par clé (images / texte / fichiers), expiration
-- 🔒 **Sécurité** — authentification, fichiers « sécurisés », rôles admin/utilisateur
-- 🧩 **Modules** — plugins de traitement d'image (crop, resize, watermark, AI…)
-- 📱 **Multi-appareils** — ShareX (Windows), `fu`/Flameshot (Linux), app mobile (QR)
-- 🎨 **Thème clair/sombre** entièrement personnalisable
+- 🖼️ **Galerie** en mosaïque ou en liste, regroupée par mois, avec recherche, filtres, favoris et visionneuse plein écran.
+- 🔗 **Liens publics par défaut** : chaque capture envoyée est immédiatement partageable. Une capture peut être rendue privée depuis l’interface ; elle n’est alors visible que connecté.
+- 🗂️ **Albums et catalogue public** : publier une sélection sur une page dédiée, sans rien exposer d’autre.
+- 🔑 **Clés API** avec permissions par type de fichier, configuration `.sxcu` générée pour ShareX (et `fu`), QR code pour l’application Android.
+- 📊 **Historique et statistiques** des envois.
+- 🧩 **Modules** activables : traitements automatiques à l’envoi (filigrane, redimensionnement, recadrage), **AI Image Gen** (studio de génération d’images) et **Clip Studio** (éditeur de clips vidéo avec export MP4 dans le navigateur).
+- 🔒 **Authentification** intégrée (comptes créés par l’administrateur) ou via **Ascencia ID** (OIDC).
+- 🎨 Interface en français, thèmes clair et sombre, adaptée au mobile.
 
 ## Stack technique
 
-Next.js 16 (App Router) · React 19 · NextAuth v5 · **Bun** · Sharp · Tailwind CSS v4 · shadcn/ui · Zod · stockage **fichiers JSON + SQLite** (`bun:sqlite`). Détails dans **[Architecture](Architecture)**.
+Next.js 16.3 (App Router, Turbopack) · React 19 · **Bun** · better-auth · Tailwind CSS 4 · shadcn/ui · Framer Motion · Sharp · Zod 4 · TypeScript 7 · Vitest · Mediabunny et Piper (Clip Studio) · Expo 54 (application Android). Stockage en **fichiers JSON + SQLite** (`bun:sqlite`). Détails dans **[Architecture](Architecture)**.

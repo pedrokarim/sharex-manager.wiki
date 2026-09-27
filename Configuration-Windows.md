@@ -15,7 +15,7 @@ Sous Windows, on utilise **[ShareX](https://getsharex.com)**, le client officiel
 1. Connecte-toi à ShareX Manager.
 2. Va dans **Paramètres → Clés API**.
 3. **Crée une clé API** en cochant les permissions voulues (images, fichiers, texte).
-4. Ouvre le **détail de la clé** → onglet **« Configuration ShareX »**.
+4. Ouvre le **détail de la clé** → onglet **« Configuration ShareX »**.
 5. Clique sur **Copier**.
 6. Colle le contenu dans un fichier `sharex-manager.sxcu`.
 
@@ -23,9 +23,9 @@ Sous Windows, on utilise **[ShareX](https://getsharex.com)**, le client officiel
 
 ## 2. Importer dans ShareX
 
-**Méthode rapide :** double-clique sur le fichier `sharex-manager.sxcu` → ShareX propose d'importer l'uploader personnalisé → **Oui**.
+**Méthode rapide :** double-clique sur le fichier `sharex-manager.sxcu` → ShareX propose d’importer l’uploader personnalisé → **Oui**.
 
-**Méthode manuelle :** dans ShareX → **Destinations → Custom uploader settings… → Import → From file** (ou *From clipboard* si tu as juste copié la config).
+**Méthode manuelle :** dans ShareX → **Destinations → Custom uploader settings… → Import → From file** (ou *From clipboard* si tu as juste copié la config).
 
 ShareX configure automatiquement la/les destination(s) (image / fichier / texte) selon les permissions de ta clé.
 
@@ -33,7 +33,7 @@ ShareX configure automatiquement la/les destination(s) (image / fichier / texte)
 
 ## 3. Activer la destination
 
-Dans **Destinations**, vérifie que **« ShareX Upload »** (l'uploader importé) est bien sélectionné comme :
+Dans **Destinations**, vérifie que **« ShareX Upload »** (l’uploader importé) est bien sélectionné comme :
 
 - **Image uploader**
 - **File uploader** (si tu uploades aussi des fichiers)
@@ -45,7 +45,7 @@ Dans **Destinations**, vérifie que **« ShareX Upload »** (l'uploader importé
 
 Utilise le raccourci de capture de ShareX (par défaut **Impr. écran** pour la capture de région), ou personnalise-le dans **Hotkey settings**.
 
-Après la capture, ShareX envoie l'image à ShareX Manager et **copie l'URL** dans le presse-papier.
+Après la capture, ShareX envoie l’image à ShareX Manager et **copie l’URL** dans le presse-papier.
 
 ---
 
@@ -53,11 +53,12 @@ Après la capture, ShareX envoie l'image à ShareX Manager et **copie l'URL** da
 
 | Symptôme | Cause / solution |
 | --- | --- |
-| L'URL n'est pas copiée | **After upload tasks** → active *Copy URL to clipboard* |
+| L’URL n’est pas copiée | **After upload tasks** → active *Copy URL to clipboard* |
 | Erreur **401 / 403** | Clé API invalide, expirée, ou permission manquante pour ce type de fichier → recrée une clé |
-| Mauvaise destination utilisée | Vérifie l'uploader actif dans **Destinations** |
-| L'upload échoue silencieusement | Ouvre **ShareX → History / Debug log** pour voir la réponse du serveur |
+| Erreur **413** | Fichier plus lourd que la limite `maxFileSize` de la configuration d’upload |
+| Mauvaise destination utilisée | Vérifie l’uploader actif dans **Destinations** |
+| L’upload échoue silencieusement | Ouvre **ShareX → History / Debug log** pour voir la réponse du serveur |
 
 ---
 
-📖 Voir aussi : **[Configuration sous Linux (Flameshot + fu)](Configuration-Linux)**.
+📖 Voir aussi : **[Configuration sous Linux (Flameshot + fu)](Configuration-Linux)**.

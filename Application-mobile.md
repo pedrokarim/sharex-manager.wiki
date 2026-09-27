@@ -1,34 +1,38 @@
 # Application mobile
 
-Un client mobile compagnon (« ShareX sur mobile ») permet de capturer/sélectionner des images et de les uploader vers votre serveur ShareX Manager.
-
-- **Spécifications** : `docs/mobile-app-specifications.md`
-- **Code** : `sharex-mobile/` (projet **Expo / React Native** séparé)
+L’application **ShareX Manager Mobile** envoie des images depuis un téléphone Android vers votre serveur. Son code est dans `sharex-mobile/` (projet **Expo / React Native** du même dépôt, versionné indépendamment du serveur ; version actuelle des manifestes : `1.0.0`, pas encore publiée comme release).
 
 ## Fonctionnalités
 
-- Upload depuis la galerie ou l'appareil photo
-- Configuration serveur + clé API (stockage sécurisé)
-- Galerie des images uploadées, historique
-- Notifications d'upload
-- Écran de statistiques
-- Réception d'images **partagées** depuis d'autres apps (share intent)
+- Envoi depuis la galerie du téléphone ou l’appareil photo.
+- Réception d’images **partagées** depuis d’autres applications (menu Partager d’Android).
+- **Captures automatiques** : option qui envoie les nouvelles captures d’écran en arrière-plan, avec une notification permanente (module natif Android `sharex-screenshot-upload`).
+- Configuration du serveur et de la clé API, conservée dans le stockage sécurisé (`expo-secure-store`), par saisie ou par **QR code**.
+- Galerie des images envoyées, historique et écran de statistiques.
 
 ## Stack
 
-React Native + **Expo** (`expo ~54`, `react-native 0.81`, React 19), TypeScript, React Navigation (tabs + stack), `expo-secure-store` (clés), `expo-image-picker` / `expo-camera`, `expo-media-library`, `expo-sharing`, `expo-notifications`, `react-native-chart-kit`. Build via **EAS** (`eas.json`, `app.json`).
+React Native 0.81 avec **Expo 54**, React 19, TypeScript, React Navigation (onglets et pile), `expo-secure-store`, `expo-camera`, `expo-image-picker`, `expo-media-library`, `expo-share-intent`, `expo-sharing`, `expo-notifications`, `expo-screen-capture`, `react-native-chart-kit`. Builds via **EAS** (`eas.json`, profils `development`, `preview`, `production-apk`, `production`). Le module natif demande un build de développement ou de production : Expo Go ne suffit pas pour tout tester.
 
 ## Appairage par QR code
 
-1. Sur le serveur : **Paramètres → Clés API**, ouvrez une clé → onglet **« QR Code Mobile »**.
-2. Le QR encode :
+1. Sur le serveur : **Paramètres → Clés API**, ouvrez une clé, onglet **« QR Code Mobile »**.
+2. Le QR encode :
    ```json
    { "type": "sharex-mobile-config",
+     "version": "1.0.0",
      "serverUrl": "<url du serveur>",
      "apiKey": "<sk_…>",
      "permissions": { "uploadImages": true, "uploadText": false, "uploadFiles": true } }
    ```
-3. Dans l'app mobile : écran **QRCodeScanner** → scannez. L'app valide `type === "sharex-mobile-config"` puis enregistre `serverUrl` + `apiKey` (secure store).
-4. Les uploads partent ensuite vers **`/api/upload`** avec l'en-tête `x-api-key`, selon les permissions de la clé.
+3. Dans l’application, ouvrez le scanner de QR code et scannez. L’application vérifie `type === "sharex-mobile-config"`, puis enregistre l’URL et la clé.
+4. Les envois partent ensuite vers **`/api/upload`** avec l’en-tête `x-api-key`, selon les permissions de la clé. Comme tout envoi par clé, les fichiers sont **publics par défaut** (lien partageable).
 
-➡️ Voir **[Clés API](Clés-API)** pour générer la clé/QR.
+## Versions et builds
+
+- Version publique : `expo.version` dans `sharex-mobile/app.json`, identique à `sharex-mobile/package.json`.
+- Tags : `mobile-vX.Y.Z` ; changelog : `sharex-mobile/CHANGELOG.md`.
+- Les compteurs natifs (`versionCode`, `buildNumber`) sont gérés par EAS.
+- Identifiant Android : `re.ascencia.sharexmanager`.
+
+➡️ Voir **[Clés API](Clés-API)** pour générer la clé et son QR code.

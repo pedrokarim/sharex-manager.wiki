@@ -1,55 +1,99 @@
 # Modules
 
-Le système de **modules** permet d'étendre ShareX Manager avec des plugins de traitement d'image (et autres fonctionnalités), chargés dynamiquement au runtime.
+Les **modules** étendent ShareX Manager : traitements automatiques des images envoyées, analyse, ou véritables espaces de travail avec leurs propres pages (AI Image Gen, Clip Studio).
 
-## Qu'est-ce qu'un module ?
+![Gestion des modules](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/modules.webp)
 
-Un dossier sous `modules/<nom>/` contenant un manifeste **`module.json`** et un point d'entrée (ex. `index.process.ts`). Les modules **activés** sont importés et leurs fonctions exportées deviennent des « capacités ».
+## Modules fournis
 
-- **Type** : `types/modules.ts`
-- **Gestionnaire** : `lib/modules/module-manager.api.ts` (singleton `apiModuleManager`)
-- **Initialisation** : `lib/modules/init.ts` → `ensureInitialized()` scanne `modules/`
-- **UI de gestion** : `/modules` (et `/admin/modules`)
+| Module | Catégorie | Rôle |
+| --- | --- | --- |
+| `Watermark` | Marque | Filigrane texte (position, opacité) appliqué aux images envoyées |
+| `Resize` | Édition | Redimensionnement automatique (largeur, hauteur, qualité) |
+| `crop` | Édition | Recadrage, avec une interface interactive |
+| `anime-trace` | analysis | Identification d’un anime à partir d’une image, via trace.moe |
+| `ai-image-gen` | AI | **AI Image Gen**, studio de génération d’images |
+| `clip-studio` | Vidéo | **Clip Studio**, éditeur de clips vidéo |
+| `hello-world` | text | Module de démonstration, gabarit |
 
-## Schéma `module.json`
+Les modules qui exportent `processImage` (`Watermark`, `Resize`, `crop`, et `hello-world`, qui renvoie l’image telle quelle) s’appliquent, une fois activés, à **chaque image envoyée** ; chacun dispose de 30 secondes, et une erreur laisse passer l’image d’origine.
+
+## AI Image Gen
+
+Studio de génération d’images (`/m/ai-image-gen`), avec les pages **Studio**, **Bibliothèque**, **Séries**, **Pipelines** et **Moteurs**.
+
+![AI Image Gen](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/ai-image-gen.webp)
+
+- **Moteurs** : soit des **agents CLI** déjà connectés sur le serveur (Codex CLI avec GPT Image 2, Gemini CLI avec Nano Banana, Claude Code, ou un moteur CLI personnalisé), ce qui consomme un abonnement plutôt qu’une facturation à l’image ; soit des **clés API** (OpenAI : GPT Image 1, DALL-E 3 ; Stability AI : Stable Diffusion XL ; Google AI : Gemini 2.5 Flash Image, Imagen 4). Les clés peuvent venir de l’environnement (`OPENAI_API_KEY`, `STABILITY_API_KEY`, `GOOGLE_API_KEY`), qui prime, ou être saisies dans le module.
+- **Bac à sable de Codex** : lecture seule par défaut, ou écriture dans l’espace de travail. Le mode « sans bac à sable » ne peut être choisi dans l’interface que si le serveur définit `AI_IMAGE_GEN_ALLOW_UNSANDBOXED=1` : un agent détourné par un texte piégé pourrait sinon exécuter n’importe quelle commande sur le serveur.
+- **Depuis la galerie** : « Retoucher dans le studio » (une image) et « S’en inspirer dans le studio » (jusqu’à quatre images de référence). Les images générées peuvent être envoyées dans la galerie.
+- **Données** : `modules/ai-image-gen/data/` (historique, images, secrets), monté en volume dans Docker.
+- **Droits** : la génération, l’historique, les séries et les pipelines sont ouverts aux comptes `user` ; la configuration des moteurs (clés, agents CLI, moteurs personnalisés) est réservée aux administrateurs.
+
+L’image Docker embarque Codex CLI (version épinglée) avec son bac à sable `bwrap`. Connexion initiale, une seule fois :
+
+```bash
+docker compose exec sharex-manager codex login --device-auth
+```
+
+La session est conservée dans le volume `codex-home`, à traiter comme un secret.
+
+## Clip Studio
+
+Éditeur de clips vidéo (`/m/clip-studio`) : timeline multipiste, images, vidéos, textes animés et sons.
+
+![Éditeur Clip Studio](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/clip-studio-editeur.webp)
+
+- **Création** : partir de zéro, d’un **modèle** (quiz, top, diaporama) ou de l’**assistant IA**, qui s’appuie sur Codex pour monter le clip à partir d’une consigne. Depuis la galerie, « Créer un clip avec la sélection » monte jusqu’à 60 images.
+- **Voix de synthèse** locales avec **Piper**, sans clé API : le moteur et la voix par défaut sont téléchargés au démarrage du serveur, les autres voix à la demande, chaque fichier étant vérifié par son empreinte SHA-256. Voix françaises sous licence libre, avec mention dans l’interface.
+- **Musique libre de droits** : une sélection fournie avec le module, enrichie depuis **Openverse** (morceaux hébergés par Jamendo). Seules les licences **CC0** et **CC BY** sont admises ; le crédit est indiqué.
+- **Sous-titres animés** mot par mot, calés sur la voix.
+- **Export MP4 dans le navigateur** (H.264 via WebCodecs et **Mediabunny**) : rien n’est calculé sur le serveur, qui ne reçoit que le fichier final.
+- **Médias** : envoyés par `/api/modules/clip-studio/upload`, jusqu’à 95 Mo (images, vidéos, sons).
+- **Données** : `modules/clip-studio/data/` (projets, médias, exports), monté en volume dans Docker.
+
+![Assistant de Clip Studio](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/clip-studio-assistant.webp)
+
+## Chargement et gestion
+
+- **Chargement** : les modules sont chargés au démarrage du serveur (`src/instrumentation.ts`, sans bloquer les premières requêtes), ce qui lance aussi leurs préparatifs (téléchargement des voix de Clip Studio…). À défaut, ils se chargent à la première utilisation.
+- **Gestionnaire** : `src/lib/modules/module-manager.api.ts` (singleton `apiModuleManager`) ; types dans `src/types/modules.ts`. Chaque `module.json` est validé (Zod), puis le fichier `index.process.ts` des modules **activés** est importé ; ses fonctions exportées deviennent les « capacités » du module.
+- **Gestion réservée aux administrateurs** : installer (archive `.zip`), activer, désactiver, supprimer un module et modifier ses réglages. L’installation lance `npm install` pour les `npmDependencies`. Interface : `/modules`.
+- **Pages** : montées sous `/m/<nom>/<chemin>` ; les `navItems` ajoutent des entrées au menu latéral.
+
+## Fonctions serveur et droits
+
+L’interface d’un module appelle ses fonctions serveur par **`POST /api/modules/call-function`**. Chaque module déclare dans `module.json` une table **`functions`** qui liste ce qu’un compte `user` peut appeler :
+
+```json
+"functions": {
+  "enqueueGeneration": "user",
+  "getHistory": "user"
+}
+```
+
+Toute fonction absente de cette table est **réservée aux administrateurs**. `initModule` et `processImage`, utilisées par le gestionnaire lui-même, ne peuvent pas être appelées de l’extérieur.
+
+Les médias lourds ne passent pas par `call-function` (base64 dans du JSON) mais par `POST /api/modules/<nom>/upload`, ouvert seulement si le module déclare `uploads` (voir **[Référence API](Référence-API)**).
+
+## Schéma de `module.json`
 
 | Champ | Type | Rôle |
 | --- | --- | --- |
-| `name` | string | Identifiant unique (clé + route `/m/<name>`) |
-| `version` | string | Version (semver) |
-| `description`, `author` | string | Métadonnées |
-| `enabled` | boolean | Module actif ou non |
-| `entry` | string | Fichier d'entrée (ex. `index.process.ts`) |
-| `icon` | string? | Icône Lucide ou URL |
-| `category` | string? | ex. `Édition`, `AI`, `analysis` |
-| `hasUI` | boolean | Présence d'une interface |
-| `supportedFileTypes` | string[] | Extensions, ou `["*"]` pour tout |
-| `settings` | object | Réglages persistés dans `module.json` |
-| `dependencies` | string[]? | Dépendances entre modules |
-| `npmDependencies` | Record<string,string>? | Paquets npm installés dans le dossier du module |
-| `capabilities` | string[]? | Fonctions exportées (auto-détectées) |
-| `pages` | `{path,title,component}[]`? | Pages UI montées sous `/m/<name>/<path>` |
-| `navItems` | `{title,icon?,url?}[]`? | Entrées de menu latéral |
+| `name` | `string` | Identifiant unique (lettres, chiffres, `_`, `-`) ; route `/m/<name>` |
+| `version`, `description`, `author` | `string` | Métadonnées |
+| `enabled` | `boolean` | Module actif ou non |
+| `entry` | `string` | Fichier d’entrée déclaré (doit exister) ; le serveur importe `index.process.ts` |
+| `icon` | `string?` | Icône Lucide ou URL |
+| `category` | `string?` | ex. `Édition`, `AI`, `Vidéo` |
+| `hasUI` | `boolean` | Présence d’une interface de réglage |
+| `supportedFileTypes` | `string[]` | Extensions traitées, ou `["*"]` |
+| `settings` | `object` | Réglages, persistés dans `module.json` |
+| `npmDependencies` | `object?` | Paquets npm installés dans le dossier du module |
+| `pages` | `{ path, title, component }[]?` | Pages sous `/m/<name>/<path>` |
+| `navItems` | `{ title, icon?, url? }[]?` | Entrées du menu latéral |
+| `fileActions` | `object[]?` | Actions proposées sur les fichiers de la galerie (`id`, `label`, `fileTypes`, `maxFiles`, `page`, `params`…) |
+| `functions` | `{ [nom]: "user" \| "admin" }?` | Fonctions ouvertes aux comptes `user` |
+| `uploads` | `{ maxMb?, kinds? }?` | Autorise le dépôt de médias (`image`, `video`, `audio`) |
 
-## Cycle de vie
-
-- **Chargement** : à la première utilisation, le gestionnaire lit chaque `module.json`, le valide (Zod), et `import()` l'entrée des modules **activés**. Les hooks (`onInit/onEnable/onDisable/onUninstall`, `processImage`, `processText`, `renderUI`, …) sont récupérés. Le traitement d'image a un **timeout de 30 s**.
-- **Activer / désactiver** : bascule `enabled` dans `module.json` et recharge à chaud le module.
-- **Réglages** : `updateModuleSettings` fusionne et persiste, puis recharge.
-- **Installer / supprimer** : `installModule` copie un dossier et lance `npm install` pour `npmDependencies` ; `deleteModule` exécute les hooks de désinstallation puis supprime.
-- **Pages** : rendues via `app/(app)/m/[moduleName]/[[...path]]/page.tsx` ; les `navItems` apparaissent dans la barre latérale.
-
-## Modules existants
-
-| Module | Catégorie | UI | Types | Rôle |
-| --- | --- | --- | --- | --- |
-| `hello-world` | text | ✅ | `*` | Démo / gabarit |
-| `crop` | Édition | ✅ | images | Recadrage interactif (Sharp + react-image-crop) |
-| `resize` | Édition | ✅ | images | Redimensionnement auto (largeur/hauteur/qualité) |
-| `watermark` | Marque | ✅ | images | Filigrane texte (position/opacité) |
-| `anime-trace` | analysis | ✅ | images | Identification d'anime via trace.moe |
-| `ai-image-gen` | AI | — | — | Génération d'images par IA (pages `generate`/`settings`, `navItems`) |
-
-> Le module `ai-image-gen` est l'exemple le plus complet (entrée `index.process.ts`, `pages/`, `lib/providers.ts`) et utilise `GOOGLE_API_KEY` / des clés provider configurées dans ses réglages.
-
-➡️ Pour intégrer/automatiser le traitement à l'upload, voir aussi **[Référence API](Référence-API)** (routes `/api/modules/*`).
+Le guide complet d’écriture d’un module est dans [`modules/README.md`](https://github.com/pedrokarim/sharex-manager/blob/main/modules/README.md).
