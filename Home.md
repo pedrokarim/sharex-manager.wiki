@@ -4,7 +4,7 @@
 
 **ShareX Manager** est le point de chute de vos captures d’écran, sur votre propre serveur. [ShareX](https://getsharex.com) (Windows), [Flameshot](https://flameshot.org) avec `fu` (Linux) ou l’application Android envoient ; ShareX Manager range les fichiers, génère les miniatures et renvoie un **lien public prêt à partager**.
 
-> 🔗 **Démo** : <https://sxm.ascencia.re> · **Site** : <https://pedrokarim.github.io/sharex-manager/> · **Dépôt** : <https://github.com/pedrokarim/sharex-manager>
+> 🔗 **Site** : <https://pedrokarim.github.io/sharex-manager/> · **Dépôt** : <https://github.com/pedrokarim/sharex-manager>
 
 ![Galerie de ShareX Manager](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/galerie.webp)
 

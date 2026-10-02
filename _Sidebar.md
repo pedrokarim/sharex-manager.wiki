@@ -24,4 +24,4 @@
 - [FAQ / Dépannage](FAQ)
 
 ---
-🔗 [Démo](https://sxm.ascencia.re) · [Site](https://pedrokarim.github.io/sharex-manager/) · [Repo](https://github.com/pedrokarim/sharex-manager)
+🔗 [Site](https://pedrokarim.github.io/sharex-manager/) · [Repo](https://github.com/pedrokarim/sharex-manager)
