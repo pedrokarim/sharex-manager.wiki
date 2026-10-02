@@ -66,7 +66,7 @@ Le fichier est **public** dès l’envoi : l’URL renvoyée est faite pour êt
 | Route | Accès | Notes |
 | --- | --- | --- |
 | `/img-handler/<fichier>` | public | sert le fichier ; s’il est **privé** et que le visiteur n’est pas connecté, renvoie l’image `unauthorized.png`. Le domaine d’images y est réécrit (`next.config.mjs`). |
-| `GET /api/thumbnails/<fichier>` | public sauf fichier privé | miniature JPEG de 300 px au plus ; fichier privé sans session : `404`. `Cache-Control` public d’un an, `private, no-store` pour un fichier privé. |
+| `GET /api/thumbnails/<fichier>` | public sauf fichier privé | miniature JPEG de 300 px au plus (1200 px avec `?size=large`) ; fichier privé sans session : `404`. `Cache-Control` public d’un an, `private, no-store` pour un fichier privé. |
 | `GET /api/files/<fichier>` | public | sert le fichier |
 | `DELETE /api/files/<fichier>` | session **ou** `?token=` | `204` ; jeton invalide : `403` |
 
@@ -96,8 +96,8 @@ Modèle stocké (`data/api-keys.json`) : `{ id: "key_…", name, key: "sk_…",
 | `/api/files/<fichier>/albums` | GET | albums contenant le fichier |
 | `/api/files/batch` | POST | actions de masse : `add_to_album`, `remove_from_albums` |
 | `/api/files/albums/batch` | POST | albums de plusieurs fichiers (100 au plus par requête) |
-| `/api/albums` | GET, POST | liste, création |
-| `/api/albums/<id>` | GET, PUT, DELETE | contrôle du propriétaire (`403 Accès interdit`) ; `isPublic: true` génère un `publicSlug` |
+| `/api/albums` | GET, POST | liste, création ; `visibility` (`private`, `link` ou `catalog`) est facultatif à la création, `private` par défaut |
+| `/api/albums/<id>` | GET, PUT, DELETE | contrôle du propriétaire (`403 Accès interdit`) ; `PUT` accepte `visibility` : `private`, `link` (public par lien, génère un `publicSlug`) ou `catalog` (public et présenté au catalogue). L’ancien champ `isPublic: true`, envoyé seul, vaut `catalog` |
 | `/api/albums/<id>/files` | GET, POST, DELETE | fichiers de l’album |
 | `/api/albums/stats` | GET | statistiques des albums |
 
@@ -123,8 +123,8 @@ Modèle stocké (`data/api-keys.json`) : `{ id: "key_…", name, key: "sk_…",
 
 | Route | Méthode | Description |
 | --- | --- | --- |
-| `/api/public/catalog` | GET | albums publics, avec images en option (`limit`, `includeImages`, `images`, `imagesLimit`, `imagesOffset`…) |
-| `/api/public/albums/<slug>` | GET | un album public et ses fichiers |
+| `/api/public/catalog` | GET | albums présentés au catalogue, avec images en option (`limit`, `includeImages`, `images`, `imagesLimit`, `imagesOffset`…) |
+| `/api/public/albums/<slug>` | GET | un album public (par lien ou au catalogue) et ses fichiers |
 
 ---
 
@@ -156,11 +156,10 @@ Modèle stocké (`data/api-keys.json`) : `{ id: "key_…", name, key: "sk_…",
 | --- | --- |
 | `/api/admin/users` (GET, POST, PUT, DELETE) | admin ; les hash ne sont jamais renvoyés par `GET` |
 | `/api/admin/logs` (GET, DELETE) | admin |
-| `/api/admin/theme` (GET, PUT) | admin |
+| `/api/admin/theme` (GET, PUT) | admin ; thème global du site (mode et couleurs) |
 | `/api/settings/config` | GET : configuration réelle avec session, valeurs par défaut sinon ; PUT : admin |
 | `/api/settings/domains` | GET : session ; POST, PUT, DELETE : admin |
 | `/api/settings/domains/config` | GET : session ; PUT : voir **[FAQ](FAQ)** |
-| `/api/settings/theme` (GET, PUT) | session |
 | `/api/uploads/config` (GET, POST) | session |
 | `/api/contact` (POST) | public, limité en débit |
 

@@ -9,7 +9,7 @@ Le dépôt est un **monorepo** à deux produits versionnés indépendamment : l
 | Framework | **Next.js 16.3** (App Router, Turbopack, `output: standalone`), **React 19** |
 | Runtime, paquets, scripts | **Bun** (dont `bun:sqlite`) |
 | Authentification | **better-auth** (identifiant et mot de passe, hash bcrypt), **Ascencia ID** en OIDC en option |
-| Interface | **Tailwind CSS 4**, **shadcn/ui** et Radix, **Framer Motion**, icônes Lucide, `next-themes` |
+| Interface | **Tailwind CSS 4**, **shadcn/ui** et Radix, **Framer Motion**, icônes Lucide |
 | Images | **Sharp** (miniatures, traitements) |
 | Vidéo et voix (Clip Studio) | **Mediabunny** (export MP4 dans le navigateur), **Piper** (synthèse vocale locale) |
 | Validation | **Zod 4** |
@@ -23,7 +23,7 @@ Le dépôt est un **monorepo** à deux produits versionnés indépendamment : l
 
 Pas de base de données externe. Tout vit sous `data/` :
 
-- **SQLite** : `auth.db` (comptes et sessions better-auth), `albums.db`, `logs.db`, `themes.db` ;
+- **SQLite** : `auth.db` (comptes et sessions better-auth), `albums.db`, `logs.db`, `themes.db` (thème global) ;
 - **JSON** : `api-keys.json`, `history.json`, `secure-files.json` (fichiers privés), `starred-files.json`, `deletion-tokens.json`, `geo-cache.json`, et `users.json` (comptes préparés par `bun run setup` ou le CLI, importés dans `auth.db` tant qu’elle est vide).
 
 Les fichiers envoyés sont sur disque dans `uploads/` (ou `UPLOAD_PATH`), les miniatures dans `uploads/thumbnails/`. La configuration d’upload est dans `config/uploads.json`. Les modules gardent leurs données dans `modules/<nom>/data/`.
@@ -33,12 +33,12 @@ Les fichiers envoyés sont sur disque dans `uploads/` (ou `UPLOAD_PATH`), les mi
 | Dossier | Rôle |
 | --- | --- |
 | `src/app/` | App Router : pages (groupes `(app)`, `(catalog)`, `(marketing)`, `(tools)`), `img-handler/` et routes `api/` |
-| `src/components/` | Composants React (`ui/` = shadcn/ui, `gallery/`, `albums/`, `api-keys/`, `modules/`, `sidebar/`…) |
+| `src/components/` | Composants React (`ui/` = shadcn/ui, `gallery/`, `albums/`, `api-keys/`, `modules/`, `sidebar/`, `front/` pour le socle des pages publiques, `filters/` et `skeletons/` pour les barres de filtres et les gabarits de chargement…) |
 | `src/lib/` | Logique serveur et utilitaires : `auth.ts`, `api-guard.ts`, `upload.ts`, `modules/`, `i18n/`, `theme/`, `sse.ts`, `utils/` (SQLite)… |
 | `src/hooks/`, `src/store/` | Hooks React, stores client |
 | `src/types/`, `src/schemas/` | Types, schémas Zod |
 | `src/actions/`, `src/utils/`, `src/assets/` | Server Actions, utilitaires, ressources |
-| `src/config/theme.ts` | Configuration du thème |
+| `src/config/theme.ts`, `theme-palettes.ts` | Thème par défaut et palettes proposées dans **Thème global** |
 | `src/proxy.ts` | Proxy Next.js (en-têtes, routes publiques) |
 | `src/instrumentation.ts` | Démarrage : schéma better-auth, import des comptes, chargement des modules |
 | `modules/` | Modules (voir **[Modules](Modules)**) |
@@ -49,7 +49,7 @@ Les fichiers envoyés sont sur disque dans `uploads/` (ou `UPLOAD_PATH`), les mi
 | `config/` | Réglages d’exécution (`uploads.json`) |
 | `data/`, `uploads/` | Données et fichiers à l’exécution (non versionnés) |
 | `docs/` | Documentation et captures |
-| `website/` | Site GitHub Pages |
+| `docs/website/` | Site GitHub Pages |
 | `sharex-mobile/` | Application Android (voir **[Application mobile](Application-mobile)**) |
 
 ## Démarrage du serveur

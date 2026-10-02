@@ -1,6 +1,6 @@
 # Modules
 
-Les **modules** étendent ShareX Manager : traitements automatiques des images envoyées, analyse, ou véritables espaces de travail avec leurs propres pages (AI Image Gen, Clip Studio).
+Les **modules** étendent ShareX Manager : traitements automatiques des images envoyées, analyse, ou véritables espaces de travail avec leurs propres pages (AI Image Gen, Clip Studio, Recherche inversée).
 
 ![Gestion des modules](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/modules.webp)
 
@@ -11,7 +11,7 @@ Les **modules** étendent ShareX Manager : traitements automatiques des images 
 | `Watermark` | Marque | Filigrane texte (position, opacité) appliqué aux images envoyées |
 | `Resize` | Édition | Redimensionnement automatique (largeur, hauteur, qualité) |
 | `crop` | Édition | Recadrage, avec une interface interactive |
-| `anime-trace` | analysis | Identification d’un anime à partir d’une image, via trace.moe |
+| `reverse-search` | Analyse | **Recherche inversée** : plusieurs moteurs interrogés d’un coup |
 | `ai-image-gen` | AI | **AI Image Gen**, studio de génération d’images |
 | `clip-studio` | Vidéo | **Clip Studio**, éditeur de clips vidéo |
 | `hello-world` | text | Module de démonstration, gabarit |
@@ -54,12 +54,18 @@ La session est conservée dans le volume `codex-home`, à traiter comme un secre
 
 ![Assistant de Clip Studio](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/clip-studio-assistant.webp)
 
+## Recherche inversée
+
+Module à pages (`/m/reverse-search`), qui remplace l’ancien `anime-trace`. On dépose, colle ou désigne une image (ordinateur, lien, fichier de la galerie par le menu contextuel) et plusieurs moteurs répondent côte à côte : **trace.moe** et **IQDB** sans rien configurer, **SauceNAO** avec sa clé gratuite, **Google Lens** et **Yandex** avec une clé SerpApi. Tous les moteurs, TinEye, ascii2d et Bing compris, s’ouvrent aussi dans un onglet avec l’image déjà transmise, par son adresse publique ou par un lien temporaire de trente minutes. Les recherches sont gardées dans un historique, sauf en mode éphémère, où rien n’est écrit sur le disque.
+
+![Recherche inversée](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/recherche-inversee.webp)
+
 ## Chargement et gestion
 
 - **Chargement** : les modules sont chargés au démarrage du serveur (`src/instrumentation.ts`, sans bloquer les premières requêtes), ce qui lance aussi leurs préparatifs (téléchargement des voix de Clip Studio…). À défaut, ils se chargent à la première utilisation.
 - **Gestionnaire** : `src/lib/modules/module-manager.api.ts` (singleton `apiModuleManager`) ; types dans `src/types/modules.ts`. Chaque `module.json` est validé (Zod), puis le fichier `index.process.ts` des modules **activés** est importé ; ses fonctions exportées deviennent les « capacités » du module.
-- **Gestion réservée aux administrateurs** : installer (archive `.zip`), activer, désactiver, supprimer un module et modifier ses réglages. L’installation lance `npm install` pour les `npmDependencies`. Interface : `/modules`.
-- **Pages** : montées sous `/m/<nom>/<chemin>` ; les `navItems` ajoutent des entrées au menu latéral.
+- **Gestion réservée aux administrateurs** : installer (archive `.zip`), activer, désactiver, supprimer un module et modifier ses réglages. L’installation lance `npm install` pour les `npmDependencies`. Interface : `/admin/modules` ; `/modules` liste les modules pour tous les comptes.
+- **Pages** : montées sous `/m/<nom>/<chemin>` ; les `navItems` ajoutent des entrées au menu latéral, précédées du logo du module s’il en déclare un.
 
 ## Fonctions serveur et droits
 
@@ -95,5 +101,7 @@ Les médias lourds ne passent pas par `call-function` (base64 dans du JSON) mais
 | `fileActions` | `object[]?` | Actions proposées sur les fichiers de la galerie (`id`, `label`, `fileTypes`, `maxFiles`, `page`, `params`…) |
 | `functions` | `{ [nom]: "user" \| "admin" }?` | Fonctions ouvertes aux comptes `user` |
 | `uploads` | `{ maxMb?, kinds? }?` | Autorise le dépôt de médias (`image`, `video`, `audio`) |
+| `gallerySources` | `object[]?` | Contenus du module proposés dans la fenêtre « Ajouter » de la galerie et dans le sélecteur d’image (`id`, `label`, `kinds`, `list`, `import`) |
+| `branding` | `{ logo, logoSmall?, accent? }?` | Logo du module, rangé dans son dossier (`branding/logo.png`) et servi par `GET /api/modules/<nom>/logo` |
 
 Le guide complet d’écriture d’un module est dans [`modules/README.md`](https://github.com/pedrokarim/sharex-manager/blob/main/modules/README.md).

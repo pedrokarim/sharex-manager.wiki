@@ -46,7 +46,7 @@ Revenir à `SHAREX_AUTH_PROVIDER=builtin` puis redémarrer suffit à repasser en
 | `AI_IMAGE_GEN_ALLOW_UNSANDBOXED` | `1` autorise le réglage « sans bac à sable » de Codex (voir **[Modules](Modules)**) | non défini |
 | `CODEX_HOME` | Dossier de session de Codex CLI (défini à `/app/codex-home` dans l’image Docker) | – |
 | `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `MAIL_FROM_NAME`, `CONTACT_EMAIL` | Envoi d’e-mails (formulaire de contact de la page vitrine) | – |
-| `THEME_DB_PATH` | Chemin de la base SQLite des thèmes | `data/themes.db` |
+| `THEME_DB_PATH` | Chemin de la base SQLite du thème global | `data/themes.db` |
 
 `AUTH_URL`, `NEXT_PUBLIC_API_URL` et `https://<NEXT_PUBLIC_APP_DOMAIN>` forment la liste des origines de confiance (en développement, `http://localhost:<PORT>` s’y ajoute). better-auth et le garde commun des routes d’API refusent une requête dont l’en-tête `Origin` n’y figure pas.
 
