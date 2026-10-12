@@ -6,7 +6,7 @@ Tour d’horizon de l’interface. L’espace applicatif demande une connexion 
 
 La **Galerie** (`/gallery`) affiche vos fichiers en grille, en liste ou en détails, regroupés par mois, avec recherche et tri. Chaque fichier propose ses actions : favori, privé, suppression, téléchargement (l’original ou une version sans métadonnées), ajout à un album, et les actions des modules activés (menu contextuel). Les nouveaux fichiers apparaissent en temps réel.
 
-Une **frise chronologique** remplace la barre de défilement : elle apparaît quand on défile ou qu’on approche du bord droit, et un clic y amène la galerie à un mois donné, même s’il n’est pas encore chargé. Les séparateurs de mois ouvrent « Aller à une date ».
+Une **frise chronologique** remplace la barre de défilement : elle apparaît quand on défile ou qu’on approche du bord droit, et un clic y amène la galerie à un mois donné, même s’il n’est pas encore chargé. Les séparateurs de mois ouvrent « Aller à une date ».
 
 Le bouton **Ajouter** réunit toutes les provenances : fichiers de l’ordinateur, image d’un autre site par son lien (téléchargée par le serveur), et contenus des modules activés (rendus d’AI Image Gen, clips de Clip Studio).
 
@@ -82,7 +82,7 @@ La visibilité se règle à la création de l’album, dans sa fenêtre de modif
 
 ## Modules
 
-Les modules activés ajoutent leurs entrées au menu latéral, avec leur logo (par exemple **AI Image Gen**, **Clip Studio** et **Recherche inversée**), et leurs actions au menu contextuel de la galerie. Voir **[Modules](Modules)**.
+Les modules activés ajoutent leurs entrées au menu latéral, avec leur logo (par exemple **AI Image Gen**, **Clip Studio**, **Image de marque** et **Recherche inversée**), et leurs actions au menu contextuel de la galerie. Voir **[Modules](Modules)**, **[Clip Studio](Clip-Studio)** et **[Image de marque](Image-de-marque)**.
 
 | Recherche inversée | Gestion des modules |
 | --- | --- |
@@ -106,6 +106,7 @@ La section **Administration** du menu latéral n’apparaît que pour les admini
 - **Thème global** (`/admin/theme`) : voir ci-dessous ;
 - **Configuration système** (`/admin/system`) ;
 - **Modules** (`/admin/modules`) : installer, activer, régler ;
+- **Comptes connectés** (`/admin/connections`) : comptes de publication YouTube, Facebook, Instagram et Threads, voir **[Comptes connectés et publication](Comptes-connectés)** ;
 - **Sécurité** (`/admin/security`).
 
 ### Thème global

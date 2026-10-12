@@ -19,6 +19,9 @@
 | Envoyer depuis Windows | **[Windows (ShareX)](Configuration-Windows)** |
 | Envoyer depuis Linux | **[Linux (Flameshot + fu)](Configuration-Linux)** |
 | Envoyer depuis Android | **[Application mobile](Application-mobile)** |
+| Monter, exporter et publier des clips | **[Clip Studio](Clip-Studio)** |
+| Donner une direction artistique à une chaîne | **[Image de marque](Image-de-marque)** |
+| Relier YouTube, Facebook, Instagram, Threads | **[Comptes connectés et publication](Comptes-connectés)** |
 | Intégrer l’API | **[Référence API](Référence-API)** |
 | Utiliser ou écrire des modules | **[Modules](Modules)** |
 | Mettre en production | **[Déploiement](Déploiement)** |
@@ -32,7 +35,8 @@
 - 🗂️ **Albums et catalogue public** : un album est privé, public par lien, ou public et présenté dans le catalogue, sans rien exposer d’autre.
 - 🔑 **Clés API** avec permissions par type de fichier, configuration `.sxcu` générée pour ShareX (et `fu`), QR code pour l’application Android.
 - 📊 **Historique et statistiques** des envois.
-- 🧩 **Modules** activables : traitements automatiques à l’envoi (filigrane, redimensionnement, recadrage), **AI Image Gen** (studio de génération d’images), **Clip Studio** (éditeur de clips vidéo avec export MP4 dans le navigateur) et **Recherche inversée** (plusieurs moteurs interrogés d’un coup).
+- 🧩 **Modules** activables : traitements automatiques à l’envoi (filigrane texte ou logo d’une image de marque, redimensionnement, recadrage), **AI Image Gen** (studio de génération d’images), **Clip Studio** (éditeur de clips vidéo avec bibliothèque d’animations, transitions et caméras, assistant qui cherche les images et vérifie les faits, rendu MP4 dans le navigateur), **Image de marque** (palette, polices, logos, filigrane, carton de fin et modèles de publication d’une chaîne) et **Recherche inversée** (plusieurs moteurs interrogés d’un coup).
+- 📤 **Publication** : chaque export de Clip Studio a sa fiche (couverture, sous-titres, crédits, textes par service) et part vers les **comptes connectés** : YouTube, Facebook, Instagram et Threads (X annoncé), avec vos propres applications Google et Meta.
 - 🔎 **Outils publics**, ouverts sans compte : « Origine d’une image » lit ce qu’un fichier déclare (C2PA, EXIF, XMP).
 - 🔒 **Authentification** intégrée (comptes créés par l’administrateur) ou via **Ascencia ID** (OIDC).
 - 🎨 **Thème global** réglé par l’administrateur (mode et couleurs, 42 palettes) ; chaque navigateur choisit clair, sombre ou système. Interface en français et en anglais, adaptée au mobile.

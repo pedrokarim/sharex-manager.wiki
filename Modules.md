@@ -1,6 +1,6 @@
 # Modules
 
-Les **modules** étendent ShareX Manager : traitements automatiques des images envoyées, analyse, ou véritables espaces de travail avec leurs propres pages (AI Image Gen, Clip Studio, Recherche inversée).
+Les **modules** étendent ShareX Manager : traitements automatiques des images envoyées, analyse, ou véritables espaces de travail avec leurs propres pages (AI Image Gen, Clip Studio, Image de marque, Recherche inversée).
 
 ![Gestion des modules](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/modules.webp)
 
@@ -8,12 +8,13 @@ Les **modules** étendent ShareX Manager : traitements automatiques des images 
 
 | Module | Catégorie | Rôle |
 | --- | --- | --- |
-| `Watermark` | Marque | Filigrane texte (position, opacité) appliqué aux images envoyées |
+| `Watermark` | Édition | Filigrane appliqué aux images : un texte, ou le logo d’une image de marque (position, taille, opacité) |
 | `Resize` | Édition | Redimensionnement automatique (largeur, hauteur, qualité) |
 | `crop` | Édition | Recadrage, avec une interface interactive |
 | `reverse-search` | Analyse | **Recherche inversée** : plusieurs moteurs interrogés d’un coup |
 | `ai-image-gen` | AI | **AI Image Gen**, studio de génération d’images |
-| `clip-studio` | Vidéo | **Clip Studio**, éditeur de clips vidéo |
+| `clip-studio` | Vidéo | **Clip Studio**, éditeur de clips vidéo, exports et publication |
+| `brand-kit` | Vidéo | **Image de marque**, direction artistique appliquée aux vidéos et aux captures |
 | `hello-world` | text | Module de démonstration, gabarit |
 
 Les modules qui exportent `processImage` (`Watermark`, `Resize`, `crop`, et `hello-world`, qui renvoie l’image telle quelle) s’appliquent, une fois activés, à **chaque image envoyée** ; chacun dispose de 30 secondes, et une erreur laisse passer l’image d’origine.
@@ -40,19 +41,26 @@ La session est conservée dans le volume `codex-home`, à traiter comme un secre
 
 ## Clip Studio
 
-Éditeur de clips vidéo (`/m/clip-studio`) : timeline multipiste, images, vidéos, textes animés et sons.
+Éditeur de clips vidéo (`/m/clip-studio`) : timeline multipiste, images, vidéos, textes animés et sons. La page **[Clip Studio](Clip-Studio)** détaille l’assistant, la bibliothèque d’animations, l’onglet « Trouver », l’export, la fiche d’un export et la publication.
 
 ![Éditeur Clip Studio](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/clip-studio-editeur.webp)
 
-- **Création** : partir de zéro, d’un **modèle** (quiz, top, diaporama) ou de l’**assistant IA**, qui s’appuie sur Codex pour monter le clip à partir d’une consigne. Depuis la galerie, « Créer un clip avec la sélection » monte jusqu’à 60 images.
+- **Création** : partir de zéro, d’un **modèle** (quiz, classement, diaporama, libre, avant / après) ou de l’**assistant IA**, qui s’appuie sur Codex pour monter le clip à partir d’une consigne, cherche des images qui existent avant d’en générer et vérifie les faits du script. Depuis la galerie, « Créer un clip avec la sélection » monte jusqu’à 60 images.
+- **Animations** : une bibliothèque d’entrées, de sorties, de mises en avant et de boucles (textes lettre par lettre, mot par mot ou ligne par ligne), 34 transitions, 19 mouvements de caméra et 8 effets de plan, choisis dans l’inspecteur ou au clic droit de la timeline.
 - **Voix de synthèse** locales avec **Piper**, sans clé API : le moteur et la voix par défaut sont téléchargés au démarrage du serveur, les autres voix à la demande, chaque fichier étant vérifié par son empreinte SHA-256. Voix françaises sous licence libre, avec mention dans l’interface.
 - **Musique libre de droits** : une sélection fournie avec le module, enrichie depuis **Openverse** (morceaux hébergés par Jamendo). Seules les licences **CC0** et **CC BY** sont admises ; le crédit est indiqué.
 - **Sous-titres animés** mot par mot, calés sur la voix.
-- **Export MP4 dans le navigateur** (H.264 via WebCodecs et **Mediabunny**) : rien n’est calculé sur le serveur, qui ne reçoit que le fichier final.
+- **Export MP4 dans le navigateur** (H.264 via WebCodecs et **Mediabunny**) : rien n’est calculé sur le serveur, qui ne reçoit que le fichier final. Chaque export a sa fiche (couverture, sous-titres `.srt`, crédits, volume mesuré, textes de publication) et se publie vers les **[comptes connectés](Comptes-connectés)**.
 - **Médias** : envoyés par `/api/modules/clip-studio/upload`, jusqu’à 95 Mo (images, vidéos, sons).
 - **Données** : `modules/clip-studio/data/` (projets, médias, exports), monté en volume dans Docker.
 
 ![Assistant de Clip Studio](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/clip-studio-assistant.webp)
+
+## Image de marque
+
+Module à pages (`/m/brand-kit`) : des images de marque nommées (palette, polices, styles de texte, logos, mascotte, filigrane, carton de fin, ton, modèles de publication), un aperçu des formats d’une chaîne exportables en PNG, un assistant de création (Codex et AI Image Gen) et l’export en ZIP. Clip Studio et le filigrane des captures la suivent. Détails dans **[Image de marque](Image-de-marque)**.
+
+![Image de marque](https://raw.githubusercontent.com/pedrokarim/sharex-manager/main/docs/images/image-de-marque-video.webp)
 
 ## Recherche inversée
 

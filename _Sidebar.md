@@ -9,6 +9,9 @@
 - [Fonctionnalités](Fonctionnalités)
 - [Clés API](Clés-API)
 - [Application mobile](Application-mobile)
+- [Clip Studio](Clip-Studio)
+- [Image de marque](Image-de-marque)
+- [Comptes connectés et publication](Comptes-connectés)
 
 **Intégration bureau**
 - [Windows (ShareX)](Configuration-Windows)

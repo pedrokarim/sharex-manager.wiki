@@ -46,6 +46,12 @@
 
 **« Codex n’est pas connecté dans Docker. »** `docker compose exec sharex-manager codex login --device-auth`, une seule fois ; la session est gardée dans le volume `codex-home`.
 
+**« Une chaîne YouTube se déconnecte au bout d’une semaine. »** L’application Google est restée en statut « Test » : Google fait alors expirer les jetons au bout de sept jours. Passez-la « En production » (voir **[Comptes connectés](Comptes-connectés)**).
+
+**« Instagram ou Threads n’arrive pas à récupérer la vidéo. »** Ces services téléchargent eux-mêmes le fichier sous `/api/connections/media/` : l’instance doit être joignable depuis Internet en HTTPS, à l’adresse de `AUTH_URL`, et ce chemin exempté des défis anti-robots (Cloudflare).
+
+**« Le serveur ne fait pas le rendu de mes clips. »** C’est voulu : Clip Studio rend le MP4 dans le navigateur (WebCodecs) et n’envoie au serveur que le fichier final. Gardez la page ouverte jusqu’à la fiche de l’export ; la quitter pendant le rendu demande confirmation.
+
 **« Les voix de Clip Studio ne sont pas disponibles. »** Le moteur Piper et la voix par défaut sont téléchargés au démarrage du serveur, les autres voix à la demande : le serveur doit pouvoir joindre GitHub et Hugging Face.
 
 ## Intégration bureau et mobile

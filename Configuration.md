@@ -47,6 +47,11 @@ Revenir à `SHAREX_AUTH_PROVIDER=builtin` puis redémarrer suffit à repasser en
 | `CODEX_HOME` | Dossier de session de Codex CLI (défini à `/app/codex-home` dans l’image Docker) | – |
 | `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `MAIL_FROM_NAME`, `CONTACT_EMAIL` | Envoi d’e-mails (formulaire de contact de la page vitrine) | – |
 | `THEME_DB_PATH` | Chemin de la base SQLite du thème global | `data/themes.db` |
+| `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` | Application OAuth Google des comptes YouTube (voir **[Comptes connectés](Comptes-connectés)**) ; sinon saisie dans la page | – |
+| `FACEBOOK_CLIENT_ID`, `FACEBOOK_CLIENT_SECRET`, `FACEBOOK_CONFIG_ID`, `FACEBOOK_EXTENDED_CONFIG_ID` | Application Meta des pages Facebook et ses configurations Facebook Login for Business | – |
+| `INSTAGRAM_CLIENT_ID`, `INSTAGRAM_CLIENT_SECRET` | Instagram app ID et secret (« Instagram API with Instagram Login ») | – |
+| `THREADS_CLIENT_ID`, `THREADS_CLIENT_SECRET` | Threads App ID et secret de l’application dédiée | – |
+| `CONNECTIONS_ENCRYPTION_KEY` | Clé de chiffrement des jetons des comptes connectés (32 octets en base64) ; sans elle, dérivée d’`AUTH_SECRET` | – |
 
 `AUTH_URL`, `NEXT_PUBLIC_API_URL` et `https://<NEXT_PUBLIC_APP_DOMAIN>` forment la liste des origines de confiance (en développement, `http://localhost:<PORT>` s’y ajoute). better-auth et le garde commun des routes d’API refusent une requête dont l’en-tête `Origin` n’y figure pas.
 
